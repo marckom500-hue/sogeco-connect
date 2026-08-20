@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-ink-950: #0a1220;
+  --color-ink-900: #0f1b2d;
+  --color-ink-800: #16273e;
+  --color-ink-700: #223752;
+  --color-ink-600: #33496a;
+
+  --color-canvas: #f5f6f4;
+  --color-card: #ffffff;
+
+  --color-signal-500: #0e7c7b;
+  --color-signal-600: #0b6362;
+  --color-signal-100: #e0f2f1;
+
+  --color-amber-500: #d97706;
+  --color-amber-100: #fef3e2;
+
+  --color-danger-500: #dc4a3f;
+  --color-danger-100: #fbe9e7;
+
+  --color-transit-500: #2f6fed;
+  --color-transit-100: #e8f0fe;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink-950);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.route-en-transit {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 1.2s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-en-transit {
+    animation: none;
+  }
+}
+
+/* Impression ciblée : seule la zone marquée .print-area est visible à l'impression */
+.print-area {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
